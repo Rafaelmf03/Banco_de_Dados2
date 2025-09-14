@@ -1,0 +1,29 @@
+1- SELECT de todos os dados de todas as tabelas.
+SELECT * FROM CLIENTE;
+SELECT * FROM FUNCIONARIO;
+SELECT * FROM ENTREGADOR;
+SELECT * FROM FARMACEUTICO;
+SELECT * FROM PRODUTO;
+SELECT * FROM NOTAFISCAL;
+SELECT * FROM PEDIDO;
+SELECT * FROM PED_PROD_NOTA;
+
+2- Ao menos UMA consulta (sem GROUP BY) envolvendo DUAS tabelas.
+SELECT C.Nome AS Cliente, P.Endereco_PED AS Endereco_Pedido
+FROM CLIENTE C
+JOIN PEDIDO P ON C.ID_Cliente = P.ID_Cliente;
+
+3- Ao menos UMA consulta (contendo GROUP BY) envolvendo DUAS tabelas.
+SELECT C.Nome AS Cliente, COUNT(P.ID_Pedido) AS Total_Pedidos
+FROM CLIENTE C
+JOIN PEDIDO P ON C.ID_Cliente = P.ID_Cliente
+GROUP BY C.Nome;
+
+4- Ao menos UMA consulta contendo TRÊS ou mais tabelas.
+SELECT C.Nome AS Cliente, PR.Nome AS Produto, SUM(PPN.SubTotal) AS Total_Gasto
+FROM CLIENTE C
+JOIN PEDIDO PE ON C.ID_Cliente = PE.ID_Cliente
+JOIN PED_PROD_NOTA PPN ON PE.ID_Pedido = PPN.ID_Pedido
+JOIN PRODUTO PR ON PPN.ID_Produto = PR.ID_Produto
+GROUP BY C.Nome, PR.Nome;
+
